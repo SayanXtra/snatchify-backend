@@ -1,0 +1,4 @@
+yt-dlp
+Flask
+Flask-Cors
+gunicorn
