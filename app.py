@@ -7,13 +7,11 @@ import logging
 
 # --- Basic Setup ---
 app = Flask(__name__)
-CORS(app) # This allows our website (on GitHub) to talk to this server (on Render)
-
+CORS(app) 
 # --- Configure Logging ---
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
 # --- Folder for Downloads ---
-# On a web server, we download files to a temporary folder.
 DOWNLOAD_DIR = os.path.join(os.getcwd(), 'downloads')
 if not os.path.exists(DOWNLOAD_DIR):
     os.makedirs(DOWNLOAD_DIR)
@@ -97,6 +95,6 @@ def serve_download(filename):
     return send_from_directory(DOWNLOAD_DIR, filename, as_attachment=True)
 
 
-# This part is just for testing on our own computer
 if __name__ == '__main__':
+
     app.run(host='0.0.0.0', port=5001, debug=True)
